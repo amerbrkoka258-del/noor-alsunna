@@ -1,0 +1,24 @@
+name: Build APK
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: |
+          unzip -o "*.zip" -d extracted
+          SPEC=$(find extracted -name buildozer.spec | head -n 1)
+          echo "Found: $SPEC"
+          DIR=$(dirname "$SPEC")
+          mkdir -p app
+          cp -r "$DIR"/. app/
+          ls -la app
+      - name: Build with Buildozer
+        uses: ArtemSBulgakov/buildozer-action@v1
+        with:
+          workdir: app
+          buildozer_version: stable
+      - name: Upload APK
+        uses: actions/upload-artifact@v
