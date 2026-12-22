@@ -15,7 +15,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Install Flet
-        run: pip install flet
+        run: pip install "flet==0.28.3"
       - name: Build APK
         run: |
           cd project
